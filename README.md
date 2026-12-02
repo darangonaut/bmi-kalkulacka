@@ -17,7 +17,7 @@ A clean, single-file BMI calculator with a visual gauge and a body-fat estimate.
 
 ## Stack
 
-Single `index.html` — **Vue 3** + **Tailwind** (both via CDN), Space Grotesk, plain CSS for the gauge. Light Minimal aesthetic (monochrome + category accent), matching the rest of the markuska.cz apps.
+Single `index.html` — vanilla JS + CSS, no dependencies or CDN; self-hosted Space Grotesk (`fonts/`), light + dark mode. Categories follow WHO (18.5 / 25 / 30 / 35 / 40); body-fat estimate only for adults (18+), children get a percentile note. Light Minimal aesthetic (monochrome + category accent), matching the rest of the markuska.cz apps.
 
 ## File structure
 

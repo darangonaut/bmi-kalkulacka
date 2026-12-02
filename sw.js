@@ -1,6 +1,6 @@
 // Bumpni verziu pri zmene appky → starý cache sa zmaže a klienti dostanú nové.
-const CACHE = 'bmi-v2';
-const ASSETS = ['/', 'index.html', 'manifest.json', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'];
+const CACHE = 'bmi-v3';
+const ASSETS = ['/', 'index.html', 'manifest.json', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'fonts/space-grotesk-latin.woff2', 'fonts/space-grotesk-latin-ext.woff2'];
 
 self.addEventListener('install', function (event) {
   self.skipWaiting();
