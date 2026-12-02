@@ -6,59 +6,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>BMI Kalkulačka</title>
   <meta name="description" content="BMI kalkulačka s kategoriemi WHO, zdravou hmotností pro vaši výšku a odhadem % tělesného tuku.">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e9eeec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141819" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face {
-      font-family: 'Space Grotesk';
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-      src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    @font-face {
-      font-family: 'Space Grotesk';
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-      src: url(fonts/space-grotesk-latin.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
+    /* latin-ext first, latin second — same unicode ranges as Google Fonts */
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(fonts/barlow-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(fonts/barlow-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(fonts/barlow-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(fonts/barlow-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+    /* Enamel instrument: off-white enamel plate, slate engraving, a brass poise. */
     :root {
-      --ink: #171717;
-      --paper: #fafafa;
-      --card: #ffffff;
-      --hairline: #e5e5e5;
-      --mute: #5f5f5f;
-      --faint: #8a8a8a;
-      --under: #2563eb;
-      --normal: #15803d;
-      --over: #c2410c;
-      --obese: #dc2626;
-      --obese-3: #991b1b;
+      --enamel: #e9eeec;
+      --plate: #f7f9f8;
+      --slate: #1f2a2e;
+      --steel: #56646a;
+      --groove: #c9d3d1;
+      --brass: #a8782a;
+      --brass-hi: #d6ab5c;
+      --under: #3a6aa8;
+      --normal: #3c8455;
+      --over: #b47613;
+      --obese: #b8432f;
+      --obese-3: #872a20;
       color-scheme: light dark;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --ink: #ededed;
-        --paper: #121212;
-        --card: #1b1b1b;
-        --hairline: #2e2e2e;
-        --mute: #a8a8a8;
-        --faint: #858585;
-        --under: #60a5fa;
-        --normal: #4ade80;
-        --over: #fb923c;
-        --obese: #f87171;
-        --obese-3: #fca5a5;
+        --enamel: #141819;
+        --plate: #1c2123;
+        --slate: #e3eae8;
+        --steel: #9aa8ad;
+        --groove: #323b3e;
+        --brass: #c99a48;
+        --brass-hi: #e8c27a;
+        --under: #7aa6e0;
+        --normal: #6dc08a;
+        --over: #e0a64a;
+        --obese: #ec7d68;
+        --obese-3: #f0a294;
       }
     }
 
@@ -66,273 +61,293 @@
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--enamel);
+      color: var(--slate);
+      font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
     }
-    main {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 2.5rem 1.25rem;
+    .num, .eng { font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .eng { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--steel); }
+
+    main { max-width: 30rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+    header { margin-bottom: 1.75rem; }
+    h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 2.4rem; line-height: 1; letter-spacing: 0.01em; margin: 0.35rem 0 0; }
+
+    /* The instrument plate holding the inputs and the beam */
+    .plate {
+      background: var(--plate);
+      border: 1px solid var(--groove);
+      border-radius: 14px;
+      padding: 1.25rem 1.25rem 1.5rem;
     }
-    @media (min-width: 640px) { main { align-items: center; } }
-    .wrap { width: 100%; max-width: 24rem; }
 
-    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-    .sub { font-size: 0.875rem; color: var(--mute); margin: 0.125rem 0 0; }
-    header { margin-bottom: 2rem; }
-
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; align-items: end; }
-    .label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mute);
-      margin-bottom: 0.25rem;
+    .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+    .inputs label, .inputs .label { display: block; margin-bottom: 0.15rem; }
+    .measure { position: relative; display: flex; align-items: baseline; gap: 0.35rem; }
+    /* A ruler under each field: minor tick every 6 px, major every 30 px. */
+    .measure::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 7px;
+      background:
+        repeating-linear-gradient(to right, var(--steel) 0 1px, transparent 1px 30px) bottom / 100% 7px no-repeat,
+        repeating-linear-gradient(to right, var(--groove) 0 1px, transparent 1px 6px) bottom / 100% 4px no-repeat;
+      opacity: .7;
+      pointer-events: none;
     }
-    .unit { font-size: 0.75rem; color: var(--faint); }
-
     .field {
       width: 100%;
-      background: transparent;
+      min-width: 0;
       border: 0;
-      border-bottom: 2px solid var(--hairline);
-      border-radius: 0;
-      padding: 0.4rem 0;
-      font: inherit;
-      font-size: 1.75rem;
+      background: transparent;
+      padding: 0.1rem 0 0.45rem;
+      color: var(--slate);
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      transition: border-color .15s;
+      font-size: 2.6rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+      appearance: textfield;
     }
-    .field:focus { outline: none; border-bottom-color: var(--ink); }
-    .field::placeholder { color: var(--faint); opacity: .6; font-weight: 500; }
     .field::-webkit-inner-spin-button, .field::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    .field { -moz-appearance: textfield; appearance: textfield; }
+    .field::placeholder { color: var(--groove); }
+    .field:focus { outline: none; }
+    .measure:focus-within::after { opacity: 1; background:
+        repeating-linear-gradient(to right, var(--brass) 0 1px, transparent 1px 30px) bottom / 100% 7px no-repeat,
+        repeating-linear-gradient(to right, var(--brass) 0 1px, transparent 1px 6px) bottom / 100% 4px no-repeat; }
+    .unit { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--steel); font-size: 1.05rem; }
 
-    .seg { display: flex; border: 1px solid var(--hairline); border-radius: 0.5rem; overflow: hidden; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--groove); border-radius: 9px; padding: 3px; margin-top: 0.35rem; }
     .seg button {
-      flex: 1;
-      padding: 0.65rem 0;
-      font: inherit;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--mute);
-      background: transparent;
       border: 0;
+      background: transparent;
+      color: var(--steel);
+      font: 600 0.95rem 'Barlow', sans-serif;
+      padding: 0.6rem 0;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background .15s, color .15s;
     }
-    .seg button + button { border-left: 1px solid var(--hairline); }
-    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-    .seg button:focus-visible, .field:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .seg button[aria-pressed="true"] { background: var(--slate); color: var(--plate); }
+    .seg button:focus-visible, a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    /* Fields show focus on their ruler (brass ticks) instead of a box. */
+    .field:focus-visible { outline: none; }
+    .optional { font-size: 0.8rem; color: var(--steel); margin: 1rem 0 0; }
 
-    .hidden { display: none !important; }
-    .result { animation: fade .25s ease; }
-    @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
-    @media (prefers-reduced-motion: reduce) {
-      .result { animation: none; }
-      .gauge-marker { transition: none !important; }
-    }
-
-    .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-    .big { font-size: 3.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .mid { font-size: 1.875rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-    .cat { font-size: 0.875rem; font-weight: 600; padding-bottom: 0.25rem; text-align: right; }
-
-    /* Gauge 15–40: 18,5 → 14 %, 25 → 40 %, 30 → 60 %, 35 → 80 % */
-    .gauge-track {
+    /* ── Signature: the beam with a sliding brass poise ───────────────── */
+    .beam-wrap { margin-top: 2rem; padding-top: 3.1rem; position: relative; }
+    .beam {
       position: relative;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(to right,
-        var(--under) 0 14%, var(--normal) 14% 40%, var(--over) 40% 60%,
-        var(--obese) 60% 80%, var(--obese-3) 80% 100%);
+      height: 26px;
+      border-top: 2px solid var(--slate);
+      /* minor notch every 1 BMI (25 steps on 15–40), half-notch every 0,5 */
+      background:
+        repeating-linear-gradient(to right, var(--slate) 0 1px, transparent 1px 4%) top left / calc(100% + 1px) 11px no-repeat,
+        repeating-linear-gradient(to right, var(--steel) 0 1px, transparent 1px 2%) top left / calc(100% + 1px) 6px no-repeat;
     }
-    .gauge-marker {
+    .major { position: absolute; top: -2px; width: 2px; height: 18px; background: var(--slate); transform: translateX(-1px); }
+    .label-tick { position: absolute; top: 18px; transform: translateX(-50%); font-size: 0.9rem; color: var(--slate); }
+    .label-tick.first { transform: none; }
+    .label-tick.last { transform: translateX(-100%); }
+    .bands { display: grid; grid-template-columns: 14fr 26fr 20fr 20fr 20fr; gap: 3px; margin-top: 1.4rem; height: 6px; }
+    .bands span { border-radius: 2px; opacity: .85; }
+
+    .poise {
       position: absolute;
-      top: 50%;
+      top: 0;
       left: 0;
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 3px solid var(--ink);
-      transform: translate(-50%, -50%);
-      transition: left .35s cubic-bezier(.4, 0, .2, 1), border-color .35s;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+      transform: translateX(-50%);
+      transition: left .7s cubic-bezier(.2, .8, .2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
     }
-    .ticks { position: relative; height: 1.1rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--faint); font-variant-numeric: tabular-nums; }
-    .ticks span { position: absolute; transform: translateX(-50%); }
-    .ticks span:first-child { transform: none; }
-    .ticks span:last-child { transform: translateX(-100%); }
-
-    .rule { margin-top: 1.25rem; padding: 0.75rem 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-size: 0.875rem; }
-    .rule strong { font-weight: 600; margin-left: 0.25rem; }
-    .muted { color: var(--mute); }
-    .small { font-size: 0.75rem; color: var(--faint); margin: 0.375rem 0 0; }
-    .text { font-size: 0.875rem; line-height: 1.65; color: var(--mute); margin: 1.25rem 0 0; }
-    .note {
-      margin-top: 1rem;
-      padding: 0.75rem;
-      font-size: 0.875rem;
-      line-height: 1.6;
-      background: var(--card);
-      border-left: 2px solid var(--faint);
-      color: var(--mute);
+    .poise .block {
+      min-width: 3.6rem;
+      padding: 0.2rem 0.55rem 0.15rem;
+      border-radius: 5px;
+      background: linear-gradient(to bottom, var(--brass-hi), var(--brass));
+      color: #2a1d06;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      text-align: center;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18);
     }
-    .note b { color: var(--ink); font-weight: 600; }
-    .note.child { border-left-color: var(--under); }
+    .poise .notch { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--brass); }
+    .poise.idle { opacity: 0; }
 
-    .empty { padding: 2.5rem 0; text-align: center; font-size: 0.875rem; color: var(--faint); }
+    /* ── Reading ──────────────────────────────────────────────────── */
+    .reading { margin-top: 2rem; }
+    .verdict { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .verdict .value { font-size: 5rem; line-height: 0.9; letter-spacing: -0.01em; }
+    .verdict .cat { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
-    h2 {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mute);
-      margin: 2.5rem 0 0.75rem;
+    .facts { margin: 1.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--groove); }
+    .facts div { padding: 0.85rem 0; border-bottom: 1px solid var(--groove); }
+    .facts div:nth-child(odd) { padding-right: 1rem; }
+    .facts div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--groove); }
+    .facts dt { margin: 0 0 0.1rem; }
+    .facts dd { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+    .facts dd small { font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 0.8rem; color: var(--steel); display: block; margin-top: 0.15rem; letter-spacing: 0; text-transform: none; }
+
+    .text { margin: 1.25rem 0 0; color: var(--steel); }
+    .note { margin: 1rem 0 0; padding: 0.85rem 1rem; border-radius: 10px; background: var(--plate); border: 1px solid var(--groove); font-size: 0.92rem; color: var(--steel); }
+    .note b { color: var(--slate); font-weight: 600; }
+    .note.child { border-color: var(--under); }
+
+    .empty { margin: 2rem 0 0; color: var(--steel); }
+    .hidden { display: none !important; }
+
+    h2 { margin: 2.75rem 0 0.5rem; }
+    .ref { list-style: none; margin: 0; padding: 0; }
+    .ref li { display: grid; grid-template-columns: 0.7rem 6.5rem 1fr; align-items: center; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--groove); color: var(--steel); }
+    .ref li .swatch { width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+    .ref li.on { color: var(--slate); font-weight: 600; }
+    .ref .num { font-size: 1.05rem; }
+
+    footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--steel); }
+
+    @media (max-width: 380px) {
+      .verdict .value { font-size: 4.2rem; }
+      .field { font-size: 2.2rem; }
     }
-    .ref { list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
-    .ref li { display: flex; align-items: center; gap: 0.625rem; padding: 0.2rem 0; }
-    .ref li.on { font-weight: 600; }
-    .dot { width: 0.625rem; height: 0.625rem; border-radius: 999px; flex: none; }
-    .ref .range { font-variant-numeric: tabular-nums; min-width: 6.5rem; color: var(--mute); }
-    .ref li.on .range { color: var(--ink); }
-
-    footer { margin-top: 2.5rem; font-size: 0.75rem; text-align: center; color: var(--faint); }
+    @media (prefers-reduced-motion: reduce) {
+      .poise { transition: none; }
+    }
   </style>
 </head>
 
 <body>
   <main>
-    <div class="wrap">
-      <header>
-        <h1>BMI Kalkulačka</h1>
-        <p class="sub">Zjistěte svůj Body Mass Index</p>
-      </header>
+    <header>
+      <div class="eng">Index tělesné hmotnosti</div>
+      <h1>BMI kalkulačka</h1>
+    </header>
 
-      <div class="grid2">
+    <section class="plate" aria-label="Zadání a stupnice">
+      <div class="inputs">
         <div>
-          <label class="label" for="vyska">Výška</label>
-          <input class="field" id="vyska" type="number" inputmode="decimal" placeholder="170" min="50" max="250" autocomplete="off">
-          <span class="unit">cm</span>
+          <label class="eng" for="vyska">Výška</label>
+          <div class="measure"><input class="field" id="vyska" type="number" inputmode="decimal" placeholder="170" min="50" max="250" autocomplete="off"><span class="unit">cm</span></div>
         </div>
         <div>
-          <label class="label" for="hmotnost">Hmotnost</label>
-          <input class="field" id="hmotnost" type="number" inputmode="decimal" placeholder="70" min="2" max="400" autocomplete="off">
-          <span class="unit">kg</span>
+          <label class="eng" for="hmotnost">Hmotnost</label>
+          <div class="measure"><input class="field" id="hmotnost" type="number" inputmode="decimal" placeholder="70" min="2" max="400" autocomplete="off"><span class="unit">kg</span></div>
         </div>
-      </div>
-
-      <!-- Pohlaví + věk (volitelné, pro odhad % tuku) -->
-      <div class="grid2" style="align-items:start">
         <div>
-          <span class="label" id="pohlavi-label" style="margin-bottom:0.4rem">Pohlaví</span>
+          <span class="eng label" id="pohlavi-label">Pohlaví</span>
           <div class="seg" role="group" aria-labelledby="pohlavi-label">
             <button type="button" data-pohlavi="muz" aria-pressed="false">Muž</button>
             <button type="button" data-pohlavi="zena" aria-pressed="false">Žena</button>
           </div>
         </div>
         <div>
-          <label class="label" for="vek">Věk</label>
-          <input class="field" id="vek" type="number" inputmode="numeric" placeholder="30" min="2" max="120" autocomplete="off">
-          <span class="unit">let</span>
+          <label class="eng" for="vek">Věk</label>
+          <div class="measure"><input class="field" id="vek" type="number" inputmode="numeric" placeholder="30" min="2" max="120" autocomplete="off"><span class="unit">let</span></div>
         </div>
       </div>
+      <p class="optional">Pohlaví a věk jsou nepovinné — slouží k odhadu % tělesného tuku.</p>
 
-      <section id="result" class="result hidden" aria-live="polite">
-        <div class="head-row">
-          <div>
-            <span class="label">Vaše BMI</span>
-            <div class="big" id="bmi"></div>
-          </div>
-          <div class="cat" id="category"></div>
+      <!-- Beam 15–40: 1 BMI = 4 %; boundaries 18,5 → 14 %, 25 → 40 %, 30 → 60 %, 35 → 80 % -->
+      <div class="beam-wrap" aria-hidden="true">
+        <div class="poise idle" id="poise"><span class="block num" id="poise-value">–</span><span class="notch"></span></div>
+        <div class="beam">
+          <span class="major" style="left:0"></span>
+          <span class="major" style="left:14%"></span>
+          <span class="major" style="left:40%"></span>
+          <span class="major" style="left:60%"></span>
+          <span class="major" style="left:80%"></span>
+          <span class="major" style="left:100%"></span>
+          <span class="label-tick num first" style="left:0">15</span>
+          <span class="label-tick num" style="left:14%">18,5</span>
+          <span class="label-tick num" style="left:40%">25</span>
+          <span class="label-tick num" style="left:60%">30</span>
+          <span class="label-tick num" style="left:80%">35</span>
+          <span class="label-tick num last" style="left:100%">40</span>
         </div>
+        <div class="bands">
+          <span style="background:var(--under)"></span>
+          <span style="background:var(--normal)"></span>
+          <span style="background:var(--over)"></span>
+          <span style="background:var(--obese)"></span>
+          <span style="background:var(--obese-3)"></span>
+        </div>
+      </div>
+    </section>
 
+    <section id="result" class="reading hidden" aria-live="polite">
+      <div class="verdict">
+        <div class="value num" id="bmi"></div>
+        <div class="cat" id="category"></div>
+      </div>
+
+      <dl class="facts">
         <div>
-          <div class="gauge-track" aria-hidden="true">
-            <div class="gauge-marker" id="marker"></div>
-          </div>
-          <div class="ticks" aria-hidden="true">
-            <span style="left:0">15</span>
-            <span style="left:14%">18,5</span>
-            <span style="left:40%">25</span>
-            <span style="left:60%">30</span>
-            <span style="left:80%">35</span>
-            <span style="left:100%">40</span>
-          </div>
+          <dt class="eng">Zdravá hmotnost</dt>
+          <dd class="num" id="ideal-range"></dd>
         </div>
-
-        <div class="rule" id="ideal">
-          <span class="muted">Zdravá hmotnost pro vaši výšku:</span><strong id="ideal-range"></strong>
+        <div>
+          <dt class="eng" id="delta-label">K normální váze</dt>
+          <dd class="num" id="delta"></dd>
         </div>
-
-        <div class="note child hidden" id="child-note">
-          <b>Pro děti a dospívající do 18 let</b> se BMI hodnotí podle percentilových grafů pro věk a pohlaví.
-          Kategorie výše platí pro dospělé, výsledek je proto jen orientační. Pro přesné posouzení se obraťte na pediatra.
+        <div id="fat" class="hidden">
+          <dt class="eng">Tělesný tuk (odhad)</dt>
+          <dd class="num"><span id="fat-value"></span><small id="fat-category"></small></dd>
         </div>
-
-        <div id="fat" class="hidden" style="margin-top:1.25rem">
-          <div class="head-row" style="margin-bottom:0">
-            <div>
-              <span class="label">Odhad % tělesného tuku</span>
-              <div class="mid" id="fat-value"></div>
-            </div>
-            <div class="cat" id="fat-category"></div>
-          </div>
-          <p class="small">Odhad dle Deurenbergovy rovnice (dospělí) — orientační, nenahrazuje měření.</p>
+        <div id="fat-src" class="hidden">
+          <dt class="eng">Metoda</dt>
+          <dd><small>Deurenbergova rovnice pro dospělé — orientační, nenahrazuje měření.</small></dd>
         </div>
-        <p class="small hidden" id="fat-hint" style="margin-top:1.25rem">Vyplňte pohlaví a věk pro odhad % tělesného tuku.</p>
+      </dl>
 
-        <p class="text" id="explain"></p>
+      <div class="note child hidden" id="child-note">
+        <b>Děti a dospívající do 18 let</b> se hodnotí podle percentilových grafů pro věk a pohlaví.
+        Kategorie výše platí pro dospělé, výsledek je proto jen orientační — přesně ho posoudí pediatr.
+      </div>
 
-        <div class="note">
-          <b>Pozor:</b> BMI nerozlišuje sval od tuku. U velmi svalnatých lidí (kulturisté, siloví sportovci) BMI hmotnost
-          nadhodnocuje a může je zařadit do „nadváhy“ či „obezity“, přestože mají nízké % tuku. Pro ně je BMI nevhodný —
-          vypovídavější je % tělesného tuku nebo obvod pasu.
-        </div>
-      </section>
+      <p class="text" id="explain"></p>
 
-      <p class="empty" id="empty">Zadejte výšku a hmotnost</p>
-      <p class="empty hidden" id="invalid">Zkontrolujte hodnoty — výška 50–250 cm, hmotnost 2–400 kg.</p>
+      <div class="note">
+        <b>BMI nerozlišuje sval od tuku.</b> U velmi svalnatých lidí (kulturisté, siloví sportovci) hmotnost nadhodnocuje
+        a může je zařadit do „nadváhy“ či „obezity“, přestože mají málo tuku. Pro ně je výmluvnější % tělesného tuku nebo obvod pasu.
+      </div>
+    </section>
 
-      <h2>Referenční hodnoty (WHO, dospělí)</h2>
-      <ul class="ref" id="ref"></ul>
+    <p class="empty" id="empty">Zadejte výšku a hmotnost — závaží ukáže vaše BMI na stupnici.</p>
+    <p class="empty hidden" id="invalid">Zkontrolujte hodnoty: výška 50–250 cm, hmotnost 2–400 kg.</p>
 
-      <footer>BMI je pouze orientační ukazatel.</footer>
-    </div>
+    <h2 class="eng">Kategorie WHO pro dospělé</h2>
+    <ul class="ref" id="ref"></ul>
+
+    <footer>BMI je orientační ukazatel, ne diagnóza.</footer>
   </main>
 
   <script>
-    // Kategorie podle WHO pro dospělé (18+). Hranice „od“ včetně.
+    // WHO adult categories; lower bound inclusive.
     const CATEGORIES = [
       { from: 0, to: 18.5, name: 'Podváha', color: '--under',
-        text: 'Čím je číslo menší, tím více se přibližujete k podvýživě. Tělo není dostatečně vyživované, chybí mu základní živiny, což se může projevovat častými onemocněními a celkovým oslabením organismu. Při BMI pod 16 jde o výraznou podváhu, kterou je vhodné řešit s lékařem.' },
+        text: 'Tělo nemusí dostávat dost živin, což se může projevit častějšími nemocemi a celkovým oslabením. Při BMI pod 16 jde o výraznou podváhu, kterou je vhodné řešit s lékařem.' },
       { from: 18.5, to: 25, name: 'Normální váha', color: '--normal',
-        text: 'Zdravá váha. Udržujte si ji vyváženou stravou a dostatkem pohybu. Zdravotní komplikace spojené s hmotností jsou v této skupině nejméně časté.' },
+        text: 'Zdravá váha. Udržíte si ji vyváženou stravou a pravidelným pohybem. Zdravotní komplikace spojené s hmotností jsou v této skupině nejméně časté.' },
       { from: 25, to: 30, name: 'Nadváha', color: '--over',
-        text: 'Riziko vysokého tlaku, cukrovky 2. typu či srdečních obtíží se zde mírně zvyšuje. Často jde o nevhodné stravovací návyky a nedostatek pohybu či sedavé zaměstnání.' },
-      { from: 30, to: 35, name: 'Obezita I. stupně', color: '--obese',
-        text: 'Zdravotní rizika jsou zvýšená. Vhodná je konzultace s lékařem a postupná změna stravy a pohybových návyků.' },
-      { from: 35, to: 40, name: 'Obezita II. stupně', color: '--obese',
-        text: 'Jde o vážné zdravotní riziko. Doporučuje se změna životního stylu pod odborným vedením lékaře či nutričního terapeuta.' },
-      { from: 40, to: Infinity, name: 'Obezita III. stupně', color: '--obese-3',
-        text: 'V tomto stádiu je potřebná výrazná změna stravovacího režimu a návyků, ideálně pod odborným dohledem.' },
+        text: 'Mírně stoupá riziko vysokého tlaku, cukrovky 2. typu a srdečních obtíží. Často za tím stojí stravovací návyky, málo pohybu nebo sedavé zaměstnání.' },
+      { from: 30, to: 35, name: 'Obezita I', color: '--obese',
+        text: 'Zdravotní rizika jsou zvýšená. Vhodná je konzultace s lékařem a postupná změna stravy a pohybu.' },
+      { from: 35, to: 40, name: 'Obezita II', color: '--obese',
+        text: 'Vážné zdravotní riziko. Doporučuje se změna životního stylu pod vedením lékaře nebo nutričního terapeuta.' },
+      { from: 40, to: Infinity, name: 'Obezita III', color: '--obese-3',
+        text: 'Je potřeba výrazná změna stravovacího režimu a návyků, ideálně pod odborným dohledem.' },
     ];
 
-    // Kategorie % tuku podle ACE, závisí na pohlaví.
+    // Body-fat categories (ACE), by sex: [upper bound, name, colour].
     const FAT = {
-      muz: [[5, 'Esenciální tuk', '--under'], [13, 'Sportovní', '--normal'], [17, 'Fitness', '--normal'], [24, 'Průměr', '--over'], [Infinity, 'Vysoké', '--obese']],
-      zena: [[13, 'Esenciální tuk', '--under'], [20, 'Sportovní', '--normal'], [24, 'Fitness', '--normal'], [31, 'Průměr', '--over'], [Infinity, 'Vysoké', '--obese']],
+      muz: [[5, 'esenciální tuk', '--under'], [13, 'sportovní', '--normal'], [17, 'fitness', '--normal'], [24, 'průměr', '--over'], [Infinity, 'vysoké', '--obese']],
+      zena: [[13, 'esenciální tuk', '--under'], [20, 'sportovní', '--normal'], [24, 'fitness', '--normal'], [31, 'průměr', '--over'], [Infinity, 'vysoké', '--obese']],
     };
 
     const $ = (id) => document.getElementById(id);
@@ -342,61 +357,74 @@
       return Number.isFinite(v) ? v : null;
     };
     const color = (token) => `var(${token})`;
-
     let pohlavi = '';
 
-    // Reference list rendered once; the current category gets highlighted.
     const rangeLabel = (c) => c.to === Infinity ? `≥ ${fmt(c.from)}` : c.from === 0 ? `< ${fmt(c.to)}` : `${fmt(c.from)} – ${fmt(c.to - 0.1)}`;
     $('ref').innerHTML = CATEGORIES.map((c, i) =>
-      `<li data-i="${i}"><span class="dot" style="background:${color(c.color)}"></span><span class="range">${rangeLabel(c)}</span><span>${c.name}</span></li>`
+      `<li data-i="${i}"><span class="swatch" style="background:${color(c.color)}"></span><span class="num">${rangeLabel(c)}</span><span>${c.name === 'Obezita I' ? 'Obezita I. stupně' : c.name === 'Obezita II' ? 'Obezita II. stupně' : c.name === 'Obezita III' ? 'Obezita III. stupně' : c.name}</span></li>`
     ).join('');
 
     function render() {
       const vyska = num($('vyska'));
       const hmotnost = num($('hmotnost'));
       const vek = num($('vek'));
-
       const filled = vyska && hmotnost;
       const valid = filled && vyska >= 50 && vyska <= 250 && hmotnost >= 2 && hmotnost <= 400;
 
       $('empty').classList.toggle('hidden', !!filled);
       $('invalid').classList.toggle('hidden', !filled || valid);
       $('result').classList.toggle('hidden', !valid);
+      $('poise').classList.toggle('idle', !valid);
       document.querySelectorAll('#ref li').forEach((li) => li.classList.remove('on'));
 
       if (!valid) {
+        $('poise').style.left = '0%';
+        $('poise-value').textContent = '–';
         return;
       }
 
-      const m = vyska / 100;
-      const bmi = Math.round((hmotnost / (m * m)) * 10) / 10;
+      const m2 = (vyska / 100) ** 2;
+      const bmi = Math.round((hmotnost / m2) * 10) / 10;
       const cat = CATEGORIES.find((c) => bmi >= c.from && bmi < c.to);
       const child = vek !== null && vek > 0 && vek < 18;
+      const min = 18.5 * m2;
+      const max = 24.9 * m2;
 
+      $('poise').style.left = `${Math.min(100, Math.max(0, ((bmi - 15) / 25) * 100))}%`;
+      $('poise-value').textContent = fmt(bmi);
       $('bmi').textContent = fmt(bmi);
       $('bmi').style.color = color(cat.color);
-      $('category').textContent = child ? `${cat.name} (u dospělých)` : cat.name;
+      $('category').textContent = child ? `${cat.name} · dospělí` : cat.name;
       $('category').style.color = color(cat.color);
-      $('marker').style.left = `${Math.min(100, Math.max(0, ((bmi - 15) / 25) * 100))}%`;
-      $('marker').style.borderColor = color(cat.color);
-      $('ideal-range').textContent = `${fmt(18.5 * m * m)} – ${fmt(24.9 * m * m)} kg`;
+      $('ideal-range').textContent = `${fmt(min)}–${fmt(max)} kg`;
+
+      if (hmotnost < min) {
+        $('delta-label').textContent = 'K normální váze';
+        $('delta').textContent = `+${fmt(min - hmotnost)} kg`;
+      } else if (hmotnost > max) {
+        $('delta-label').textContent = 'K normální váze';
+        $('delta').textContent = `−${fmt(hmotnost - max)} kg`;
+      } else {
+        $('delta-label').textContent = 'Rezerva do nadváhy';
+        $('delta').textContent = `${fmt(max - hmotnost)} kg`;
+      }
+
       $('explain').textContent = cat.text;
       $('child-note').classList.toggle('hidden', !child);
       document.querySelector(`#ref li[data-i="${CATEGORIES.indexOf(cat)}"]`).classList.add('on');
 
-      // Deurenberg: BF% = 1,2·BMI + 0,23·věk − 10,8·pohlaví − 5,4 (muž = 1, žena = 0); jen pro dospělé.
+      // Deurenberg: BF% = 1,2·BMI + 0,23·věk − 10,8·pohlaví − 5,4 (muž = 1, žena = 0); adults only.
       const adult = vek !== null && vek >= 18 && vek <= 120;
       const canFat = adult && (pohlavi === 'muz' || pohlavi === 'zena');
       $('fat').classList.toggle('hidden', !canFat);
-      $('fat-hint').classList.toggle('hidden', canFat || child);
+      $('fat-src').classList.toggle('hidden', !canFat);
 
       if (canFat) {
         const bf = Math.max(0, 1.2 * bmi + 0.23 * vek - 10.8 * (pohlavi === 'muz' ? 1 : 0) - 5.4);
-        const [, name, token] = FAT[pohlavi].find(([max]) => bf <= max);
-        $('fat-value').innerHTML = `${fmt(bf)}<span style="font-size:1.25rem">%</span>`;
+        const [, name, token] = FAT[pohlavi].find(([upper]) => bf <= upper);
+        $('fat-value').textContent = `${fmt(bf)} %`;
         $('fat-value').style.color = color(token);
         $('fat-category').textContent = name;
-        $('fat-category').style.color = color(token);
       }
     }
 
@@ -406,7 +434,6 @@
       document.querySelectorAll('[data-pohlavi]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       render();
     }));
-
     render();
 
     if ('serviceWorker' in navigator) {
